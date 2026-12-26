@@ -38,7 +38,23 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react()],
-    build: { outDir: 'dist', sourcemap: true },
+    build: {
+      outDir: 'dist',
+      sourcemap: mode === 'development',
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (!id.includes('node_modules')) return undefined
+            if (id.includes('@e965/xlsx')) return 'xlsx'
+            if (id.includes('@supabase/')) return 'supabase'
+            if (id.includes('dexie')) return 'dexie'
+            if (id.includes('zod')) return 'zod'
+            if (id.includes('react')) return 'react-vendor'
+            return 'vendor'
+          },
+        },
+      },
+    },
     // The suite has many jsdom files that each allocate a full browser-like
     // environment. Limiting concurrent files prevents worker RPC starvation
     // without weakening individual test or hook timeouts.

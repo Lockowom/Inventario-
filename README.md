@@ -10,7 +10,7 @@ CUT2-03 a CUT2-10 se encuentran implementados y certificados localmente.
 
 CUT2-11A completó la reconstrucción del nuevo ambiente QA, auditoría de seguridad y hardening de funciones SECURITY DEFINER.
 
-El ambiente QA `LOCK AND FREE` opera actualmente con 111 migraciones alineadas y sin drift de schema.
+El ambiente QA `LOCK AND FREE` opera actualmente con 116 migraciones alineadas y sin drift de schema.
 
 CUT2-11B se encuentra en certificación remota end-to-end. C1, C2, C3, findings, autenticación y separación de roles ya cuentan con evidencia remota. Permanecen pendientes las carreras remotas de cierre y la certificación Chromium completa por rol.
 
