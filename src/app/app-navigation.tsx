@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { AppRole } from '../domain/auth/contracts'
+import { Inven3Brand } from '../ui/brand/lockowom-brand'
 import { navigationItemsForRole, type AppView } from './app-navigation-policy'
 
 export function AppNavigation({ role, activeView, onSelect, onSignOut }: {
@@ -39,7 +40,7 @@ export function AppNavigation({ role, activeView, onSelect, onSignOut }: {
       <button className="app-menu-toggle" type="button" aria-label="Abrir menú" aria-controls="primary-navigation" aria-expanded={open} onClick={() => setOpen((current) => !current)}>
         <span aria-hidden="true">☰</span><span>MENÚ</span>
       </button>
-      <div className="app-topbar__brand"><strong>INVEN3</strong><span>Operación de inventario</span></div>
+      <div className="app-topbar__brand"><Inven3Brand compact animated={false} /></div>
       <button className="app-sign-out" type="button" onClick={onSignOut}>CERRAR SESIÓN</button>
     </header>
     <button className={`app-navigation-backdrop ${open ? 'app-navigation-backdrop--open' : ''}`} type="button" aria-label="Cerrar menú" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)} />
